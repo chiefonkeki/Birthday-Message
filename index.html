@@ -113,14 +113,28 @@
       flex: 1;
       min-width: 0;
       min-height: 0;
-      padding: 0.7rem 0.8rem 0.8rem;
+      padding: 0.65rem 0.8rem 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.45rem;
+    }
+    .plate-slot {
+      flex: 1 1 0;
+      min-height: 110px;
+      width: 100%;
+      min-width: 0;
+      container-type: size;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage:has(.detail.shown) .plate-slot {
+      flex: 0 0 clamp(160px, 32dvh, 260px);
     }
     .plate {
       margin: 0;
-      flex: 0 0 auto;
+      width: fit-content;
+      max-width: 100%;
       background: #ffffff;
       padding: 0.5rem;
       border: 1px solid var(--line);
@@ -130,10 +144,13 @@
     }
     .plate img {
       display: block;
-      width: 100%;
-      height: clamp(140px, 26dvh, 260px);
-      object-fit: cover;
+      width: auto;
+      height: auto;
+      max-width: calc(100cqw - 1.85rem);
+      max-height: calc(100cqh - 1.85rem);
+      object-fit: contain;
     }
+    .caption:has(h2:empty) { display: none; }
     .caption h2 {
       font-family: Lora, Georgia, serif;
       font-weight: 400;
@@ -142,29 +159,35 @@
       color: var(--ink);
     }
     .note, .detail {
-      flex: 1 1 auto;
       min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       background: var(--paper);
-      padding: 0.7rem 0.8rem;
+      padding: 0.45rem 0.6rem;
       text-align: center;
     }
+    .note {
+      flex: 0 1 auto;
+      overflow-y: auto;
+    }
     .note.hidden { display: none; }
-    .detail { display: none; }
+    .detail {
+      display: none;
+      flex: 1 1 0;
+    }
     .detail.shown { display: flex; }
     .note-label, .detail-label {
       font-family: "IBM Plex Mono", monospace;
       font-size: clamp(0.62rem, 1.4dvh, 0.72rem);
       letter-spacing: 0.12em;
       color: var(--plum);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
     .note-body p {
-      font-size: clamp(0.72rem, 1.6dvh, 0.9rem);
-      line-height: 1.5;
-      margin: 0 0 0.6rem;
+      font-size: clamp(0.7rem, 1.55dvh, 0.88rem);
+      line-height: 1.46;
+      margin: 0 0 0.45rem;
     }
     .note-body p:last-child { margin-bottom: 0; }
     .note-body p { text-align: justify; hyphens: auto; }
@@ -187,6 +210,7 @@
     }
     .detail-grid .thumb img { aspect-ratio: 3 / 4; }
     .device.photos-hidden .rail,
+    .device.photos-hidden .plate-slot,
     .device.photos-hidden .plate,
     .device.photos-hidden .caption { display: none; }
     .pill {
@@ -251,16 +275,18 @@
   <div class="device">
     <header class="top">
       <div class="brand"><span aria-hidden="true">✿</span> <span>For You</span></div>
-      <div class="meta" id="meta">LOVE 1/10</div>
+      <div class="meta" id="meta">LOVE 1/9</div>
     </header>
 
     <div class="content">
       <aside class="rail" id="rail" aria-label="Photos"></aside>
 
       <main class="stage">
-        <figure class="plate" id="plate" title="Tap to hide the note">
-          <img id="mainImg" alt="">
-        </figure>
+        <div class="plate-slot">
+          <figure class="plate" id="plate" title="Tap to hide the note">
+            <img id="mainImg" alt="">
+          </figure>
+        </div>
 
         <div class="caption">
           <h2 id="mainTitle"></h2>
@@ -294,7 +320,6 @@
       { src: "images/4.jpg", title: "", detail: "" },
       { src: "images/5.jpg", title: "", detail: "" },
       { src: "images/6.jpg", title: "", detail: "" },
-      { src: "images/7.jpg", title: "", detail: "" },
       { src: "images/8.jpg", title: "", detail: "" },
       { src: "images/9.jpg", title: "", detail: "" },
       { src: "images/10.jpg", title: "", detail: "" }
@@ -323,11 +348,13 @@
 
     mainImg.addEventListener("error", () => {
       mainImg.removeAttribute("src");
+      mainImg.style.minWidth = "180px";
       mainImg.style.minHeight = "140px";
       mainImg.style.background = "linear-gradient(to bottom, #ffd6e5, #f6f1e7)";
     });
     mainImg.addEventListener("load", () => {
       mainImg.style.background = "";
+      mainImg.style.minWidth = "";
       mainImg.style.minHeight = "";
     });
 
